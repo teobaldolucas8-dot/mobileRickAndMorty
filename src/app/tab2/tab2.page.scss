@@ -1,0 +1,55 @@
+ion-content {
+  --background: #202833;
+}
+
+ion-searchbar {
+  --background: #ffffff;
+  --color: #202833;
+  margin-bottom: 15px;
+}
+
+.episodios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
+}
+
+ion-card {
+  background: #2c3949;
+  border-radius: 12px;
+  margin: 0;
+  color: white;
+}
+
+ion-card-title {
+  color: #b5e66b;
+  font-size: 20px;
+}
+
+ion-card-content {
+  color: #ffffff;
+}
+
+ion-card-content p {
+  margin-bottom: 8px;
+}
+
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+  color: white;
+}
+
+ion-button {
+  --background: #b5e66b;
+  --color: #202833;
+}
+
+.mensagem {
+  text-align: center;
+  color: white;
+  padding: 20px;
+}

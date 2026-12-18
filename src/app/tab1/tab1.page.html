@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Rick and Morty - Personagens</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-searchbar
+    placeholder="Pesquisar personagem"
+    [debounce]="500"
+    (ionInput)="pesquisar($event)">
+  </ion-searchbar>
+
+  <div class="mensagem" *ngIf="carregando">
+    <ion-spinner></ion-spinner>
+    <p>Carregando personagens...</p>
+  </div>
+
+  <div class="mensagem" *ngIf="erro">
+    <p>{{ erro }}</p>
+    <ion-button (click)="carregarPersonagens()">
+      Tentar novamente
+    </ion-button>
+  </div>
+
+  <p class="mensagem"
+    *ngIf="!carregando && !erro && personagens.length === 0">
+    Nenhum personagem encontrado.
+  </p>
+
+  <div class="personagens">
+    <ion-card *ngFor="let personagem of personagens">
+
+      <img [src]="personagem.image"
+           [alt]="personagem.name">
+
+      <ion-card-header>
+        <ion-card-title>
+          {{ personagem.name }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p><strong>Status:</strong> {{ personagem.status }}</p>
+        <p><strong>Espécie:</strong> {{ personagem.species }}</p>
+        <p><strong>Gênero:</strong> {{ personagem.gender }}</p>
+        <p><strong>Origem:</strong> {{ personagem.origin.name }}</p>
+        <p><strong>Localização:</strong> {{ personagem.location.name }}</p>
+      </ion-card-content>
+
+    </ion-card>
+  </div>
+
+  <div class="paginacao" *ngIf="!erro && personagens.length > 0">
+
+    <ion-button
+      (click)="anterior()"
+      [disabled]="pagina === 1 || carregando">
+      Anterior
+    </ion-button>
+
+    <span>{{ pagina }} / {{ totalPaginas }}</span>
+
+    <ion-button
+      (click)="proxima()"
+      [disabled]="pagina >= totalPaginas || carregando">
+      Próxima
+    </ion-button>
+
+  </div>
+
+</ion-content>

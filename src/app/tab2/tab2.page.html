@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Rick and Morty - Episódios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-searchbar
+  placeholder="Pesquisar episódio"
+  (ionInput)="pesquisar($event)">
+</ion-searchbar>
+
+  <div class="mensagem" *ngIf="carregando">
+    <ion-spinner></ion-spinner>
+    <p>Carregando episódios...</p>
+  </div>
+
+  <div class="mensagem" *ngIf="erro">
+    <p>{{ erro }}</p>
+    <ion-button (click)="carregarEpisodios()">
+      Tentar novamente
+    </ion-button>
+  </div>
+
+  <p class="mensagem"
+    *ngIf="!carregando && !erro && episodios.length === 0">
+    Nenhum episódio encontrado.
+  </p>
+
+  <div class="episodios">
+
+    <ion-card *ngFor="let episodio of episodios">
+
+      <ion-card-header>
+        <ion-card-title>
+          {{ episodio.name }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p><strong>Episódio:</strong> {{ episodio.episode }}</p>
+        <p><strong>Lançamento:</strong> {{ episodio.air_date }}</p>
+        <p><strong>Personagens:</strong> {{ episodio.characters.length }}</p>
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+  <div class="paginacao" *ngIf="!erro && episodios.length > 0">
+
+    <ion-button
+      (click)="anterior()"
+      [disabled]="pagina === 1 || carregando">
+      Anterior
+    </ion-button>
+
+    <span>{{ pagina }} / {{ totalPaginas }}</span>
+
+    <ion-button
+      (click)="proxima()"
+      [disabled]="pagina >= totalPaginas || carregando">
+      Próxima
+    </ion-button>
+
+  </div>
+
+</ion-content>

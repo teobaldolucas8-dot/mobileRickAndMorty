@@ -1,0 +1,67 @@
+ion-content {
+  --background: #151c25;
+}
+
+ion-toolbar {
+  --background: #202b36;
+  --color: #97ce4c;
+}
+
+ion-searchbar {
+  --background: white;
+  --color: #222;
+  margin-bottom: 15px;
+}
+
+.personagens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+ion-card {
+  margin: 0;
+  border-radius: 12px;
+  background: #263442;
+  color: white;
+  overflow: hidden;
+}
+
+ion-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+ion-card-title {
+  color: #97ce4c;
+  font-size: 20px;
+}
+
+ion-card-content {
+  color: white;
+}
+
+ion-card-content p {
+  margin-bottom: 6px;
+}
+
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: white;
+}
+
+ion-button {
+  --background: #97ce4c;
+  --color: #151c25;
+}
+
+.mensagem {
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
